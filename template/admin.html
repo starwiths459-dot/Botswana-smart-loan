@@ -1,1 +1,40 @@
-
+<!DOCTYPE html>
+<html>
+<head><title>Admin</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;padding:15px;background:#f5f5f5}
+table{width:100%;background:white;border-collapse:collapse}
+th,td{padding:10px;border:1px solid #ddd;text-align:left}
+th{background:#111;color:white}
+.approve{background:#22c55e;color:white;border:none;padding:8px 12px;border-radius:6px}
+.decline{background:#ef4444;color:white;border:none;padding:8px 12px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Loan Applications</h1>
+<table>
+<tr><th>Name</th><th>Phone</th><th>Amount</th><th>Income</th><th>Purpose</th><th>DOB</th><th>Employment</th><th>Income Doc</th><th>ID Front</th><th>ID Back</th><th>Status</th>
+{% for a in applications %}
+<tr>
+<td>{{ a.full_name }}</td>
+<td>{{ a.phone }}</td>
+<td>P{{ a.amount }}</td>
+<td>P{{ a.income }}</td>
+<td>{{ a.purpose }}</td>
+  <td>{{ a.dob }}</td>
+<td>{{ a.employment_status }}</td>
+<td>{% if a.income_file %}<a href="/uploads/{{ a.income_file }}">View</a>{% else %}-{% endif %}</td>
+<td>{% if a.id_front_file %}<a href="/uploads/{{ a.id_front_file }}">View</a>{% else %}-{% endif %}</td>
+<td>{% if a.id_back_file %}<a href="/uploads/{{ a.id_back_file }}">View</a>{% else %}-{% endif %}</td>
+<td>{{ a.status }}</td>
+<td>
+{% if a.status == 'Pending' %}
+<form action="/admin/approve/{{ a.id }}" method="POST" style="display:inline"><button class="approve">Approve ✅</button></form>
+<form action="/admin/decline/{{ a.id }}" method="POST" style="display:inline"><button class="decline">Decline ❌</button></form>
+{% else %} Done {% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

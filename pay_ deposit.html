@@ -1,1 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Deposit - 20%</title>
+<style>
+body{font-family:Arial; padding:20px; background:#f5f5f5;}
+.box{background:white; padding:20px; border-radius:12px; max-width:500px; margin:auto;}
+input{width:100%; padding:14px; font-size:18px; margin:10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;}
+.result{background:#fff3e0; padding:15px; border-radius:8px; text-align:center; font-size:20px; font-weight:bold; margin:15px 0;}
+.btn{display:block; background:#ff7900; color:white; padding:16px; text-align:center; border-radius:10px; text-decoration:none; font-weight:bold; font-size:18px; margin-top:15px;}
+.small{font-size:14px; color:#555;}
+</style>
+</head>
+<body>
 
+<div class="box">
+<h2>Pay Your Refundable Deposit</h2>
+<p>You have been APPROVED!</p>
+<p>Your deposit is <b>20%</b> of the loan you applied for. It will be returned at the end of your loan. It is NOT a fee.</p>
+
+<label>Enter Loan Amount You Applied For (P)</label>
+<input type="number" id="loan" placeholder="Example: 1000" oninput="calc()">
+
+<div class="result" id="output">
+Your Deposit: 0P
+</div>
+
+<p class="small" id="formula"></p>
+
+<a class="btn" href="tel:*145%23">Pay Deposit Via Orange Money</a>
+
+<h3>How to Pay From Botswana:</h3>
+<p>
+1. Tap button above - it will open *145#<br>
+2. Select Send Money > International<br>
+3. Select Country: <b>Kenya</b><br>
+4. Send to: <b>+254 [184503834]</b><br>
+5. Name: <b>[LILIAN MORAA]</b><br>
+6. Amount: <b><span id="payAmount">0</span>P</b> - your 20% deposit<br>
+7. Enter YOUR Orange Money PIN on YOUR phone
+</p>
+
+
+
+</div>
+
+<script>
+function calc() {
+  var loan = document.getElementById('loan').value;
+  var deposit = loan * 0.2;
+  if (!loan) { deposit = 0; }
+  document.getElementById('output').innerHTML = "Your Deposit: " + deposit.toFixed(0) + "P";
+  document.getElementById('payAmount').innerHTML = deposit.toFixed(0);
+  document.getElementById('formula').innerHTML = loan + "P x 20% = " + deposit.toFixed(0) + "P";
+}
+</script>
+
+</body>
+</html>

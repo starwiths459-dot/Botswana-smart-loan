@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply for Loan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#111;padding:20px;margin:0}
+form{background:#1e1e1e;max-width:450px;margin:auto;padding:25px;border-radius:12px}
+h2{text-align:center;color:white}
+label{display:block;margin-top:15px;font-weight:bold;color:white}
+input{width:100%;padding:14px;margin-top:5px;border:1px solid #444;border-radius:10px;box-sizing:border-box;font-size:16px;background:#2b2b2b;color:white}
+input::placeholder{color:#aaa}
+button{
+  width:100%;
+  padding:16px;
+  margin-top:22px;
+  background:#FFD700 !important;
+  color:black !important;
+  border:none;
+  border-radius:10px;
+  font-size:19px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(255,215,0,0.5);
+}
+button:active{background:#FFC107 !important}
+a{display:block;text-align:center;margin-top:15px;color:#ccc}
+</style>
+</head>
+<body>
+<form method="POST" action="/apply" enctype="multipart/form-data">
+<h2>Apply for Loan</h2>
 
+<label>Full Name</label>
+<input name="full_name" type="text" placeholder="e.g. Montle Molamu" required>
+
+<label>Phone Number</label>
+<input name="phone" type="tel" placeholder="e.g. 78976789" required>
+
+<label>Loan Amount (P)</label>
+<input id="amount" name="amount" type="number" placeholder="e.g. 10000" required>
+<label>Loan Duration (Months) - 1 to 30 Months</label>
+<input type="number" name="months" id="months" min="1" max="30" placeholder="e.g. 12" required>
+
+<div id="calc" style="background:#eef7ff; padding:10px; margin-top:10px; border-radius:8px; color:black;">
+  Interest (3% per month): <b id="show_interest">P0</b><br>
+  Total to Pay Back: <b id="show_total">P0</b><br>
+  Monthly Payment: <b id="show_monthly">P0</b>
+</div>
+<label>Monthly Income (P)</label>
+<input name="income" type="number" placeholder="e.g. 49999" required>
+
+<label>Purpose of Loan</label>
+<input name="purpose" type="text" placeholder="e.g. School fees" required>
+<label>Date of Birth</label>
+<input name="dob" type="date" required>
+
+<label>Employment Status</label>
+<select name="employment_status" required>
+<option value="">Select...</option>
+<option value="Employed">Employed</option>
+<option value="Self-Employed">Self-Employed</option>
+<option value="Business Owner">Business Owner</option>
+</select>
+
+
+<button type="submit">Submit Application ✅</button>
+<a href="/">Back Home</a>
+</form>
+  <script>
+function calcLoan(){
+  let amt = parseFloat(document.getElementById('amount').value) || 0;
+  let months = parseFloat(document.getElementById('months').value) || 1;
+  let interest = amt * 0.10 * months;
+  let total = amt + interest;
+  let monthly = total / months;
+  document.getElementById('show_interest').innerText = 'P' + interest.toFixed(2);
+  document.getElementById('show_total').innerText = 'P' + total.toFixed(2);
+  document.getElementById('show_monthly').innerText = 'P' + monthly.toFixed(2);
+}
+document.getElementById('amount').addEventListener('input', calcLoan);
+document.getElementById('months').addEventListener('input', calcLoan);
+  </script>
+</body>
+</html>

@@ -16,8 +16,8 @@ ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 DATABASE_URL = os.environ.get("DATABASE_URL")
-MY_PHONE = "254184503834"
-MY_APIKEY = "6984955"
+MY_PHONE = "254740858853"
+MY_APIKEY = "7791945"
 SITE_URL = "https://botswana-smart-loan-1.onrender.com"
 
 def get_db():
@@ -68,7 +68,7 @@ def send_whatsapp(to_phone, message):
             clean = "267" + clean[1:]
         elif len(clean) == 8:
             clean = "267" + clean
-        url = "https://api.callmebot.com/whatsapp.php"
+        url = "https://api.callmebot.com/whatsapp.php?phone=254740858853&text=This+is+a+test&apikey=7791945"
         response = requests.get(
             url,
             params={

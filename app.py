@@ -18,7 +18,7 @@ def allowed_file(filename):
 DATABASE_URL = os.environ.get("DATABASE_URL")
 MY_PHONE = "254740858853"
 MY_APIKEY = "7791945"
-SITE_URL = "https://botswana-smart-loan-1.onrender.com"
+SITE_URL = "https://botswana-smart-loan-rmcd.onrender.com"
 
 def get_db():
     conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
